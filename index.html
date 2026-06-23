@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дом Культуры — Барбершоп</title>
+<meta name="description" content="Дом Культуры — место правильных стрижек. Мужская атмосфера, премиальный сервис и пространство, куда хочется возвращаться.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#111111;
+  --line:#262626;
+  --text:#ffffff;
+  --muted:#8a8a8a;
+  --muted-2:#5a5a5a;
+  --accent:#ffffff;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Inter',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+  line-height:1.6;
+}
+@media(max-width:900px){body{cursor:auto}}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ===== Custom cursor ===== */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-dot{width:6px;height:6px;background:#fff}
+.cursor-ring{width:38px;height:38px;border:1px solid rgba(255,255,255,.6);transition:width .3s var(--ease),height .3s var(--ease),background .3s var(--ease),opacity .3s}
+.cursor-ring.hover{width:64px;height:64px;background:rgba(255,255,255,.12);border-color:transparent}
+@media(max-width:900px){.cursor-dot,.cursor-ring{display:none}}
+
+/* ===== Scroll progress ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:#fff;z-index:1000;transition:width .1s linear}
+
+/* ===== Loader ===== */
+.loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .8s var(--ease),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-mark{font-family:'Oswald';font-weight:300;font-size:22px;letter-spacing:.6em;color:var(--text);padding-left:.6em}
+.loader-bar{width:160px;height:1px;background:var(--line);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:#fff;animation:load 1.3s var(--ease) forwards}
+@keyframes load{to{width:100%}}
+
+/* ===== Layout ===== */
+.wrap{width:min(1280px,90%);margin-inline:auto}
+section{padding:140px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;font-weight:500}
+.eyebrow:before{content:"";width:38px;height:1px;background:var(--muted)}
+.eyebrow.center:before{display:none}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.h-display{font-size:clamp(56px,9vw,140px);font-weight:300;text-transform:uppercase;line-height:.95}
+.h-section{font-size:clamp(40px,5vw,76px);font-weight:300;text-transform:uppercase}
+.lead{font-size:clamp(17px,1.4vw,21px);color:#cfcfcf;max-width:560px;line-height:1.7}
+
+/* ===== Header ===== */
+.header{position:fixed;top:0;left:0;width:100%;z-index:900;transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;padding:30px 0;border-bottom:1px solid transparent}
+.header.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(14px);padding:18px 0;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:14px;font-family:'Oswald';font-weight:500;letter-spacing:.22em;font-size:15px;text-transform:uppercase}
+.brand .dot{width:9px;height:9px;background:#fff;border-radius:50%;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.menu{display:flex;gap:38px;list-style:none}
+.menu a{position:relative;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfcfcf;transition:color .3s}
+.menu a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:#fff;transition:width .4s var(--ease)}
+.menu a:hover{color:#fff}
+.menu a:hover:after{width:100%}
+.nav-right{display:flex;align-items:center;gap:22px}
+.lang{display:flex;gap:6px;font-size:12px;letter-spacing:.14em}
+.lang span{cursor:pointer;color:var(--muted-2);transition:color .3s}
+.lang span.active{color:#fff}
+.lang span:hover{color:#fff}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border:1px solid rgba(255,255,255,.85);position:relative;overflow:hidden;transition:color .45s var(--ease);z-index:1}
+.btn:before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{color:#0a0a0a}
+.btn:hover:before{transform:translateY(0)}
+.btn.solid{background:#fff;color:#0a0a0a;border-color:#fff}
+.btn.solid:before{background:#0a0a0a}
+.btn.solid:hover{color:#fff}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+
+/* ===== Hero ===== */
+.hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:flex-end;padding-bottom:100px;padding-left:6%;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.18)}}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 35%,rgba(10,10,10,.92) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:#d8d8d8}
+.hero .eyebrow:before{background:#d8d8d8}
+.hero h1{margin-bottom:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
+.hero .lead{margin-bottom:0}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue .bar{width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.05),#fff);overflow:hidden;position:relative}
+.scroll-cue .bar:after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:#0a0a0a;animation:scrolldot 2s var(--ease) infinite}
+@keyframes scrolldot{0%{top:-100%}60%,100%{top:100%}}
+
+/* ===== Split / About ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.split.rev .split-media{order:-1}
+.split-media{position:relative;overflow:hidden}
+.split-media img{width:100%;height:620px;object-fit:cover;transition:transform 1.4s var(--ease)}
+.split-media:hover img{transform:scale(1.06)}
+.split-media .tag{position:absolute;left:24px;bottom:24px;background:rgba(10,10,10,.7);backdrop-filter:blur(8px);padding:14px 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.split-text .h-section{margin-bottom:28px}
+.split-text p{color:var(--muted);margin-bottom:22px;max-width:480px}
+.signature{margin-top:40px;display:flex;align-items:center;gap:20px}
+.signature .line{width:50px;height:1px;background:var(--line)}
+.signature span{font-family:'Oswald';letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#bdbdbd}
+
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:50px 30px;border-right:1px solid var(--line);transition:background .5s var(--ease)}
+.stat:last-child{border-right:none}
+.stat:hover{background:#0f0f0f}
+.stat .num{font-family:'Oswald';font-size:clamp(48px,5vw,72px);font-weight:300;line-height:1}
+.stat .num .plus{color:var(--muted-2)}
+.stat .lbl{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ===== Why us (numbered columns) ===== */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.why-col{padding:46px 30px 46px 0;border-right:1px solid var(--line);position:relative;transition:background .5s var(--ease)}
+.why-col:last-child{border-right:none}
+.why-col:hover{background:#0f0f0f}
+.why-col .idx{font-family:'Oswald';font-size:13px;color:var(--muted-2);letter-spacing:.2em;margin-bottom:60px;display:block}
+.why-col .ico{width:44px;height:44px;margin-bottom:34px}
+.why-col .ico svg{width:100%;height:100%;stroke:#fff;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.why-col h3{font-size:24px;text-transform:uppercase;margin-bottom:16px;font-weight:400}
+.why-col p{color:var(--muted);font-size:14.5px}
+
+/* ===== Gallery ===== */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:14px}
+.g-item{position:relative;overflow:hidden;background:#111}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s var(--ease);filter:grayscale(20%) brightness(.85)}
+.g-item:hover img{transform:scale(1.08);filter:grayscale(0) brightness(1)}
+.g-item:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.6),transparent 60%);opacity:0;transition:opacity .5s}
+.g-item:hover:after{opacity:1}
+.g-item .cap{position:absolute;left:20px;bottom:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:.5s var(--ease);z-index:2}
+.g-item:hover .cap{opacity:1;transform:none}
+.g-a{grid-column:span 4;grid-row:span 3}
+.g-c{grid-column:span 2;grid-row:span 3}
+.g-d{grid-column:span 6;grid-row:span 2}
+
+/* ===== Services / pricing ===== */
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:60px 1fr 1.2fr 150px 30px;align-items:center;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:padding-left .5s var(--ease)}
+.svc:before{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:#fff;transition:width .5s var(--ease);z-index:0}
+.svc:hover{padding-left:24px}
+.svc:hover:before{width:6px}
+.svc>*{position:relative;z-index:1;transition:color .4s}
+.svc .n{font-family:'Oswald';font-size:13px;color:var(--muted-2);letter-spacing:.2em}
+.svc .t{font-family:'Oswald';font-size:clamp(20px,2vw,28px);font-weight:400;text-transform:uppercase}
+.svc .d{color:var(--muted);font-size:14px;max-width:none}
+.svc .p{font-family:'Oswald';font-size:clamp(20px,2vw,28px);font-weight:300;white-space:nowrap;text-align:right}
+.svc .go{justify-self:end;font-size:13px;color:var(--muted);transition:transform .4s var(--ease)}
+.svc:hover .go{transform:translateX(8px)}
+
+/* ===== Parallax band ===== */
+.band{height:70vh;min-height:480px;background:url('band.jpg') center/cover fixed;display:flex;align-items:center;justify-content:center;position:relative}
+.band:after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.55)}
+.band .q{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 20px}
+.band .q h2{font-family:'Oswald';font-size:clamp(38px,5.5vw,82px);font-weight:300;text-transform:uppercase;line-height:1.05}
+.band .q p{margin-top:24px;color:#dcdcdc;letter-spacing:.04em}
+
+/* ===== CTA / Contact ===== */
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.cta-text h2{margin-bottom:24px}
+.cta-text p{color:var(--muted);max-width:440px}
+.contact-list{list-style:none;margin-top:38px;display:grid;gap:22px}
+.contact-list li{display:flex;gap:18px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.contact-list .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2);min-width:120px;padding-top:4px}
+.contact-list .v{color:#e6e6e6}
+.form{background:var(--bg-2);border:1px solid var(--line);padding:44px}
+.form h3{font-size:24px;text-transform:uppercase;margin-bottom:6px;font-weight:400}
+.form .sub{color:var(--muted);font-size:14px;margin-bottom:30px}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.field input,.field select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:12px 0;color:#fff;font-size:15px;font-family:inherit;transition:border-color .4s}
+.field input:focus,.field select:focus{outline:none;border-color:#fff}
+.field select option{background:var(--bg)}
+
+/* ===== Footer ===== */
+.footer{border-top:1px solid var(--line);padding:70px 0 40px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
+.foot-brand .brand{margin-bottom:20px}
+.foot-brand p{color:var(--muted);max-width:300px;font-size:14px}
+.foot-col h5{font-family:'Oswald';font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:20px}
+.foot-col a,.foot-col p{display:block;color:var(--muted);font-size:14px;margin-bottom:12px;transition:color .3s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);flex-wrap:wrap;gap:16px}
+.foot-bottom p{color:var(--muted-2);font-size:12px;letter-spacing:.1em}
+.soc{display:flex;gap:18px}
+.soc a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.soc a:hover{color:#fff}
+
+/* ===== Reveal animations ===== */
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.show{opacity:1;transform:none}
+.reveal.left{transform:translateX(-60px)}
+.reveal.left.show{transform:none}
+.reveal.right{transform:translateX(60px)}
+.reveal.right.show{transform:none}
+.reveal.scale{transform:scale(.92)}
+.reveal.scale.show{transform:none}
+.stagger>*{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.stagger.show>*{opacity:1;transform:none}
+.stagger.show>*:nth-child(1){transition-delay:.08s}
+.stagger.show>*:nth-child(2){transition-delay:.18s}
+.stagger.show>*:nth-child(3){transition-delay:.28s}
+.stagger.show>*:nth-child(4){transition-delay:.38s}
+.stagger.show>*:nth-child(5){transition-delay:.48s}
+
+/* ===== Mobile ===== */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.burger span{width:24px;height:1.5px;background:#fff;transition:.4s}
+@media(max-width:1100px){
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .why-col:nth-child(2){border-right:none}
+  .why-col:nth-child(1),.why-col:nth-child(2){border-bottom:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:900px){
+  section{padding:90px 0}
+  .menu{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;align-items:center;gap:32px;transform:translateX(100%);transition:transform .6s var(--ease);z-index:850}
+  .menu.open{transform:none}
+  .menu a{font-size:20px}
+  .burger{display:flex;z-index:880}
+  .nav-right .lang{display:none}
+  .split,.split.rev .split-media,.cta{grid-template-columns:1fr;gap:40px}
+  .split.rev .split-media{order:0}
+  .split-media img{height:420px}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+  .g-a{grid-column:span 2;grid-row:span 2}
+  .g-c,.g-d{grid-column:span 1;grid-row:span 1}
+  .g-d{grid-column:span 2}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .hero{align-items:center;padding-bottom:60px;padding-left:0}
+  .hero-meta{flex-direction:column;align-items:flex-start;gap:30px}
+  .svc{grid-template-columns:40px 1fr auto auto;gap:16px}
+  .svc .d{display:none}
+  .svc .p{font-size:18px}
+  .band{background-attachment:scroll}
+}
+@media(max-width:520px){
+  .foot-top{grid-template-columns:1fr}
+  .stats,.why-grid{grid-template-columns:1fr}
+  .stat,.why-col{border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">ДОМ&nbsp;КУЛЬТУРЫ</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor-ring" id="ring"></div>
+<div class="cursor-dot" id="dot"></div>
+
+<!-- Scroll progress -->
+<div class="progress" id="progress"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" data-hover><span class="dot"></span> Дом Культуры</a>
+    <ul class="menu" id="menu">
+      <li><a href="#about" data-hover>О нас</a></li>
+      <li><a href="#why" data-hover>Почему мы</a></li>
+      <li><a href="#gallery" data-hover>Галерея</a></li>
+      <li><a href="#services" data-hover>Услуги</a></li>
+      <li><a href="#contact" data-hover>Контакты</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contact" class="btn solid" data-hover>Записаться <span class="arr">→</span></a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="facade.jpg" alt="Интерьер барбершопа Дом Культуры">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="reveal">
+      <div class="eyebrow">Барбершоп · Москва · с 2018</div>
+      <h1 class="h-display">Дом<br>Культуры</h1>
+    </div>
+    <div class="hero-meta reveal" data-delay>
+      <p class="lead">Место правильных стрижек. Мужская атмосфера, премиальный сервис и пространство, куда хочется возвращаться.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn solid" data-hover>Записаться <span class="arr">→</span></a>
+        <a href="#services" class="btn" data-hover>Услуги</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<span class="bar"></span></div>
+</section>
+
+<!-- Stats -->
+<section style="padding:0">
+  <div class="wrap">
+    <div class="stats stagger reveal">
+      <div class="stat"><div class="num"><span data-count="7">0</span></div><div class="lbl">Лет на рынке</div></div>
+      <div class="stat"><div class="num"><span data-count="12">0</span>k+</div><div class="lbl">Стрижек сделано</div></div>
+      <div class="stat"><div class="num"><span data-count="12">0</span></div><div class="lbl">Мастеров</div></div>
+      <div class="stat"><div class="num"><span data-count="98">0</span>%</div><div class="lbl">Возвращаются снова</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="wrap split">
+    <div class="split-text reveal left">
+      <div class="eyebrow">О нас</div>
+      <h2 class="h-section">Не просто<br>барбершоп.</h2>
+      <p>Дом Культуры объединяет современный интерьер, профессиональный подход и атмосферу закрытого мужского клуба. Мы создали пространство, где каждая деталь работает на ваш комфорт.</p>
+      <p>Здесь нет суеты и шаблонов. Только вы, мастер и неспешный разговор о том, что действительно важно — о вашей стрижке.</p>
+      <div class="signature"><span class="line"></span><span>Мужская территория</span></div>
+    </div>
+    <div class="split-media reveal right">
+      <img src="g3.jpg" alt="Интерьер">
+      <div class="tag">Пространство</div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:70px">
+      <div class="eyebrow">Почему мы</div>
+      <h2 class="h-section">Четыре причины<br>выбрать нас</h2>
+    </div>
+    <div class="why-grid stagger reveal">
+      <div class="why-col">
+        <span class="idx">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 20.5 7 17.2l1-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <h3>Мастера</h3>
+        <p>Барберы с опытом от 5 лет, прошедшие отбор и обучение. Знают тренды и классику.</p>
+      </div>
+      <div class="why-col">
+        <span class="idx">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Без очередей</h3>
+        <p>Запись по времени — приходите минута в минуту. Ваше время ценится так же, как наше.</p>
+      </div>
+      <div class="why-col">
+        <span class="idx">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+        <h3>Атмосфера</h3>
+        <p>Кофе, хороший музыкальный фон и мужской разговор. Здесь можно выдохнуть.</p>
+      </div>
+      <div class="why-col">
+        <span class="idx">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Гарантия</h3>
+        <p>Если что-то не так — исправим бесплатно в течение недели. Без вопросов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:60px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
+      <div>
+        <div class="eyebrow">Галерея</div>
+        <h2 class="h-section">Атмосфера<br>пространства</h2>
+      </div>
+      <p class="lead" style="margin:0">Свет, материалы, кресла и зоны ожидания — каждая деталь создаёт характер места.</p>
+    </div>
+    <div class="gallery stagger reveal">
+      <div class="g-item g-a"><img src="g1.jpg" alt="Зал"><span class="cap">Уход за кожей</span></div>
+      <div class="g-item g-c"><img src="g3.jpg" alt="Детали"><span class="cap">Процесс</span></div>
+      <div class="g-item g-d"><img src="g4.jpg" alt="Зона мойки"><span class="cap">Инструменты</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:60px">
+      <div class="eyebrow">Услуги и цены</div>
+      <h2 class="h-section">Что мы делаем</h2>
+    </div>
+    <div class="svc-list">
+      <div class="svc reveal"><span class="n">01</span><span class="t">Мужская стрижка</span><span class="d">Консультация, стрижка, укладка</span><span class="p">1 500 ₽</span><span class="go">→</span></div>
+      <div class="svc reveal"><span class="n">02</span><span class="t">Стрижка машинкой</span><span class="d">Одна насадка, быстро и чисто</span><span class="p">1 000 ₽</span><span class="go">→</span></div>
+      <div class="svc reveal"><span class="n">03</span><span class="t">Борода</span><span class="d">Моделирование и оформление</span><span class="p">800 ₽</span><span class="go">→</span></div>
+      <div class="svc reveal"><span class="n">04</span><span class="t">Комплекс</span><span class="d">Стрижка + борода + укладка</span><span class="p">2 200 ₽</span><span class="go">→</span></div>
+      <div class="svc reveal"><span class="n">05</span><span class="t">Опасное бритьё</span><span class="d">Классика горячим полотенцем</span><span class="p">1 200 ₽</span><span class="go">→</span></div>
+      <div class="svc reveal"><span class="n">06</span><span class="t">Детская стрижка</span><span class="d">Для будущих мужчин до 12 лет</span><span class="p">1 000 ₽</span><span class="go">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Parallax band -->
+<section style="padding:0">
+  <div class="band">
+    <div class="q reveal scale">
+      <h2>Время выглядеть<br>лучше.</h2>
+      <p>Дом Культуры — место правильных стрижек.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / Contact -->
+<section id="contact" style="background:var(--bg-2)">
+  <div class="wrap cta">
+    <div class="cta-text reveal left">
+      <div class="eyebrow">Контакты</div>
+      <h2 class="h-section">Запишитесь<br>сегодня</h2>
+      <p>Выберите удобное время — мы перезвоним для подтверждения. Дом Культуры ждёт вас.</p>
+      <ul class="contact-list">
+        <li><span class="k">Адрес</span><span class="v">Москва, ул. Культуры, 12</span></li>
+        <li><span class="k">Телефон</span><span class="v">+7 (495) 000-00-00</span></li>
+        <li><span class="k">Часы работы</span><span class="v">Ежедневно 10:00 — 22:00</span></li>
+        <li><span class="k">Соцсети</span><span class="v">@domkultury</span></li>
+      </ul>
+    </div>
+    <form class="form reveal right" onsubmit="event.preventDefault();this.reset();alert('Спасибо! Мы свяжемся с вами.')">
+      <h3>Запись на стрижку</h3>
+      <p class="sub">Заполните форму — и мы перезвоним в течение 15 минут.</p>
+      <div class="field"><label>Ваше имя</label><input type="text" placeholder="Иван" required></div>
+      <div class="field"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+      <div class="field"><label>Услуга</label><select><option>Мужская стрижка — 1 500 ₽</option><option>Стрижка машинкой — 1 000 ₽</option><option>Борода — 800 ₽</option><option>Комплекс — 2 200 ₽</option><option>Опасное бритьё — 1 200 ₽</option><option>Детская стрижка — 1 000 ₽</option></select></div>
+      <button type="submit" class="btn solid" style="margin-top:10px;width:100%;justify-content:center" data-hover>Записаться <span class="arr">→</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="dot"></span> Дом Культуры</a>
+        <p>Место правильных стрижек. Мужская атмосфера и премиальный сервис в самом сердце Москвы.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Навигация</h5>
+        <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#gallery">Галерея</a>
+      </div>
+      <div class="foot-col">
+        <h5>Контакты</h5>
+        <p>ул. Культуры, 12</p><p>+7 (495) 000-00-00</p><p>10:00 — 22:00</p>
+      </div>
+      <div class="foot-col">
+        <h5>Соцсети</h5>
+        <a href="#">Instagram</a><a href="#">Telegram</a><a href="#">VK</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Дом Культуры. Все права защищены.</p>
+      <div class="soc"><a href="#" data-hover>IG</a><a href="#" data-hover>TG</a><a href="#" data-hover>VK</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Loader ===== */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('done'),1100);
+});
+
+/* ===== Custom cursor ===== */
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('[data-hover],a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+/* ===== Scroll progress + header ===== */
+const header=document.getElementById('header'),progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const st=window.pageYOffset;
+  header.classList.toggle('scrolled',st>40);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(st/h*100)+'%';
+});
+
+/* ===== Reveal on scroll ===== */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+},{threshold:.15});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+
+/* ===== Count up ===== */
+const cio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.count;
+      let cur=0;const step=Math.max(1,Math.ceil(target/60));
+      const tick=()=>{cur+=step;if(cur>=target){el.textContent=target;}else{el.textContent=cur;requestAnimationFrame(tick);}};
+      tick();cio.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ===== Mobile menu ===== */
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+</script>
+</body>
+</html>
